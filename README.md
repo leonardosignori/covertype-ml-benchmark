@@ -114,14 +114,3 @@ Running the script produces:
 - Saved models in `MLmodels/` (sklearn) and `NNmodels/` (Keras `.h5`).
 - A series of `matplotlib` figures shown interactively: feature histograms, class distribution pie charts, PCA variance curve (if enabled), confusion matrices, training history plots and the final benchmark bar plots.
 
-## Notes and known caveats
-
-- The script saves classical ML models with `classifier.save(...)`, but scikit-learn estimators do not implement a `.save()` method — use `joblib.dump`/`pickle` instead if you need persistence to work out of the box.
-- `parametric_analysis` expects `train_and_evaluate_classifier` to return an extra `accuracy_train` value (see the comment in the code). To use it, add `accuracy_train` to the return tuple.
-- The folders `MLmodels/` and `NNmodels/` must exist before running with `save_model=True`.
-- Several comments inside the source files are in Italian; the logic is documented above.
-- Running on the full dataset can be slow and memory-intensive, especially for KNN. Reduce the sampling ratio in `main.py` for faster experimentation.
-
-## License
-
-Add your preferred license here (e.g. MIT, Apache 2.0, …).
